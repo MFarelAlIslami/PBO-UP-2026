@@ -1,0 +1,59 @@
+"""Model mesin perontok sebagai turunan AlatTani."""
+
+from typing import Final
+
+from src.model.alat_tani import AlatTani
+
+
+class Perontok(AlatTani):
+    """Mesin perontok padi dengan minimum sewa dua hari."""
+
+    MINIMUM_HARI_SEWA: Final[int] = 2
+    JUMLAH_KOLOM_CSV_TURUNAN: Final[int] = 4
+
+    def __init__(
+        self,
+        kode: str,
+        nama: str,
+        tarif_harian: int,
+        kapasitas_per_jam: int,
+    ) -> None:
+        super().__init__(kode, nama, tarif_harian)
+
+        if kapasitas_per_jam <= 0:
+            raise ValueError("kapasitas harus lebih dari nol")
+
+        self._kapasitas_per_jam = kapasitas_per_jam
+
+    @classmethod
+    def dari_baris_csv(cls, baris: str) -> Perontok:
+        """Membuat objek perontok dari empat kolom data."""
+        bagian = [kolom.strip() for kolom in baris.split(";")]
+
+        if len(bagian) != cls.JUMLAH_KOLOM_CSV_TURUNAN:
+            raise ValueError("baris perontok harus terdiri dari empat kolom")
+
+        kode, nama, tarif, kapasitas = bagian
+
+        if not tarif.isdigit() or not kapasitas.isdigit():
+            raise ValueError("tarif dan kapasitas harus berupa angka")
+
+        return cls(kode, nama, int(tarif), int(kapasitas))
+
+    def hari_ditagih(self, jumlah_hari: int) -> int:
+        """Menghitung hari sewa dengan batas minimum."""
+        return max(jumlah_hari, self.MINIMUM_HARI_SEWA)
+
+    def biaya_sewa(self, jumlah_hari: int) -> int:
+        """Menagih sekurang-kurangnya dua hari."""
+        return super().biaya_sewa(
+            self.hari_ditagih(jumlah_hari)
+        )
+
+    def keterangan(self) -> str:
+        """Informasi mesin perontok beserta kapasitasnya."""
+        return (
+            f"{super().keterangan()} · "
+            f"{self._kapasitas_per_jam} kg/jam · "
+            f"minimum 2 hari"
+        )

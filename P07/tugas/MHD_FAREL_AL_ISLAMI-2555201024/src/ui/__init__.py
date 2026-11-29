@@ -1,0 +1,1 @@
+"""Antarmuka pengguna berbasis konsol."""
