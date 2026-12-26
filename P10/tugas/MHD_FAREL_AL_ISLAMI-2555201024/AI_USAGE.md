@@ -1,13 +1,15 @@
-﻿# Catatan Penggunaan Asisten AI
+# Catatan Penggunaan Asisten AI
 
 ## Pertemuan 10
 
 - **Asisten:** ChatGPT.
-- **Tujuan:** Membantu memahami panduan praktikum P10 dan implementasi penanganan exception.
+- **Tujuan:** Membantu memahami panduan praktikum P10 dan menerapkan penanganan exception pada sistem SIPALA serta Kios.
 - **Bantuan yang digunakan:**
-  - Memahami hierarki exception dan pewarisan `ValueError`.
-  - Membantu menyusun dan memperbaiki kode `galat.py`, `kios.py`, dan `pesan_galat.py`.
-  - Membantu memperbaiki temuan Ruff dan mypy.
-  - Membantu menyusun pengujian exception, penyebab exception (`__cause__`), dan rollback transaksi.
-- **Verifikasi:** Menjalankan Ruff, mypy, pemeriksa PBO profil P10, dan pytest secara lokal.
-- **Tanggung jawab:** Mahasiswa memeriksa, menjalankan, dan bertanggung jawab atas hasil akhir kode yang dikumpulkan.
+  - Memahami hierarki exception, pewarisan `ValueError`, dan pemisahan kesalahan data dari pelanggaran aturan usaha.
+  - Membantu menerapkan exception khusus pada model alat tani, penyewa, penyewaan, dan produk Kios.
+  - Membantu menerapkan pembacaan nominal rupiah menggunakan `raise ... from` agar penyebab exception tetap tersimpan.
+  - Membantu menerapkan context manager untuk transaksi SIPALA dan Kios, termasuk rollback ketika terjadi kegagalan.
+  - Membantu menyusun fungsi penerjemah exception menjadi pesan yang mudah dipahami pemilik Kios.
+  - Membantu memperbaiki pengujian serta temuan Ruff dan mypy.
+- **Verifikasi:** Menjalankan pemeriksa PBO profil P10, Ruff, mypy, pytest, dan demonstrasi program secara lokal.
+- **Tanggung jawab:** Mahasiswa memeriksa, menjalankan, memahami, dan bertanggung jawab atas hasil akhir kode yang dikumpulkan.
