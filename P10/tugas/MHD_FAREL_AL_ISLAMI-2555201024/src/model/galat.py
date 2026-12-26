@@ -1,13 +1,37 @@
-"""Hierarki eksepsi untuk pengelolaan produk Kios."""
+"""Hierarki eksepsi domain SIPALA dan Kios untuk P10."""
 
 
 class SipalaError(Exception):
-    """Induk seluruh kegagalan aturan usaha."""
+    """Kelas dasar seluruh galat aplikasi."""
 
 
 class DataTidakValid(SipalaError, ValueError):  # noqa: N818
-    """Masukan tidak memenuhi bentuk yang sah."""
+    """Data masukan tidak sesuai format atau batas yang ditentukan."""
 
+
+# Cabang data tidak valid untuk SIPALA.
+
+class TarifTidakValid(DataTidakValid):
+    """Tarif sewa tidak valid."""
+
+
+class NikTidakValid(DataTidakValid):
+    """NIK penyewa tidak valid."""
+
+
+class HariTidakValid(DataTidakValid):
+    """Jumlah hari sewa tidak valid."""
+
+
+class TeleponTidakValid(DataTidakValid):
+    """Nomor telepon tidak valid."""
+
+
+class BarisPendataanRusak(DataTidakValid):
+    """Baris pendataan alat tidak valid."""
+
+
+# Cabang data tidak valid untuk Kios.
 
 class KodeProdukTidakValid(DataTidakValid):
     """Kode produk kosong atau tidak sah."""
@@ -34,8 +58,24 @@ class BarisProdukRusak(DataTidakValid):
 
 
 class AturanUsahaDilanggar(SipalaError):  # noqa: N818
-    """Masukan benar, tetapi melanggar aturan usaha."""
+    """Masukan valid, tetapi melanggar aturan usaha."""
 
+
+# Cabang aturan usaha SIPALA.
+
+class AlatSudahAdaDalamSewa(AturanUsahaDilanggar):
+    """Alat yang sama sudah tercatat dalam transaksi."""
+
+
+class BatasAlatTerlampaui(AturanUsahaDilanggar):
+    """Jumlah alat dalam transaksi melampaui batas."""
+
+
+class TransaksiTerkunci(AturanUsahaDilanggar):
+    """Transaksi tidak dapat diubah pada status saat ini."""
+
+
+# Cabang aturan usaha Kios.
 
 class StokTidakCukup(AturanUsahaDilanggar):
     """Stok tidak mencukupi untuk penjualan."""

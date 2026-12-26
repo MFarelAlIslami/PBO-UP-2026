@@ -2,6 +2,7 @@
 """Model domain: petani yang menyewa alat dari UPJA."""
 
 from src.model.alamat import Alamat
+from src.model.galat import NikTidakValid, TeleponTidakValid
 
 
 class Penyewa:
@@ -18,7 +19,7 @@ class Penyewa:
         telepon: str = "-",
     ) -> None:
         if len(nik) != self.PANJANG_NIK or not nik.isdigit():
-            raise ValueError(
+            raise NikTidakValid(
                 f"NIK harus {self.PANJANG_NIK} digit angka, diterima '{nik}'"
             )
 
@@ -54,7 +55,7 @@ class Penyewa:
             not bersih.isdigit()
             or len(bersih) < self.PANJANG_TELEPON_MINIMUM
         ):
-            raise ValueError(
+            raise TeleponTidakValid(
                 f"nomor telepon tidak sah, diterima '{nilai}'"
             )
 
