@@ -2,14 +2,12 @@
 
 
 class SipalaError(Exception):
-    """Kelas dasar seluruh galat aplikasi."""
+    """Kelas dasar seluruh galat aplikasi SIPALA."""
 
 
 class DataTidakValid(SipalaError, ValueError):  # noqa: N818
-    """Data masukan tidak sesuai format atau batas yang ditentukan."""
+    """Data masukan SIPALA tidak sesuai format atau batas."""
 
-
-# Cabang data tidak valid untuk SIPALA.
 
 class TarifTidakValid(DataTidakValid):
     """Tarif sewa tidak valid."""
@@ -31,37 +29,9 @@ class BarisPendataanRusak(DataTidakValid):
     """Baris pendataan alat tidak valid."""
 
 
-# Cabang data tidak valid untuk Kios.
-
-class KodeProdukTidakValid(DataTidakValid):
-    """Kode produk kosong atau tidak sah."""
-
-
-class NamaProdukTidakValid(DataTidakValid):
-    """Nama produk kosong atau tidak sah."""
-
-
-class HargaModalTidakValid(DataTidakValid):
-    """Harga modal tidak sah."""
-
-
-class HargaJualTidakValid(DataTidakValid):
-    """Harga jual tidak memenuhi ketentuan."""
-
-
-class StokTidakValid(DataTidakValid):
-    """Jumlah stok tidak sah."""
-
-
-class BarisProdukRusak(DataTidakValid):
-    """Baris teks produk tidak dapat dibaca."""
-
-
 class AturanUsahaDilanggar(SipalaError):  # noqa: N818
-    """Masukan valid, tetapi melanggar aturan usaha."""
+    """Masukan valid, tetapi melanggar aturan usaha SIPALA."""
 
-
-# Cabang aturan usaha SIPALA.
 
 class AlatSudahAdaDalamSewa(AturanUsahaDilanggar):
     """Alat yang sama sudah tercatat dalam transaksi."""
@@ -75,11 +45,47 @@ class TransaksiTerkunci(AturanUsahaDilanggar):
     """Transaksi tidak dapat diubah pada status saat ini."""
 
 
-# Cabang aturan usaha Kios.
+# Hierarki galat Kios berdiri sendiri dan tidak mewarisi SipalaError.
 
-class StokTidakCukup(AturanUsahaDilanggar):
+class KiosError(Exception):
+    """Kelas dasar seluruh galat aplikasi Kios."""
+
+
+class KiosDataTidakValid(KiosError, ValueError):  # noqa: N818
+    """Data produk Kios tidak valid."""
+
+
+class KodeProdukTidakValid(KiosDataTidakValid):
+    """Kode produk kosong atau tidak sah."""
+
+
+class NamaProdukTidakValid(KiosDataTidakValid):
+    """Nama produk kosong atau tidak sah."""
+
+
+class HargaModalTidakValid(KiosDataTidakValid):
+    """Harga modal tidak sah."""
+
+
+class HargaJualTidakValid(KiosDataTidakValid):
+    """Harga jual tidak memenuhi ketentuan."""
+
+
+class StokTidakValid(KiosDataTidakValid):
+    """Jumlah stok tidak sah."""
+
+
+class BarisProdukRusak(KiosDataTidakValid):
+    """Baris teks produk tidak dapat dibaca."""
+
+
+class AturanKiosDilanggar(KiosError):  # noqa: N818
+    """Masukan valid, tetapi melanggar aturan usaha Kios."""
+
+
+class StokTidakCukup(AturanKiosDilanggar):
     """Stok tidak mencukupi untuk penjualan."""
 
 
-class TransaksiKiosTerkunci(AturanUsahaDilanggar):
-    """Transaksi kios tidak dapat diubah."""
+class TransaksiKiosTerkunci(AturanKiosDilanggar):
+    """Transaksi Kios tidak dapat diubah."""

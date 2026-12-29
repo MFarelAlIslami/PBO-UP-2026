@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from src.model.galat import DataTidakValid
+
 
 @dataclass(frozen=True)
 class Alamat:
@@ -12,9 +14,9 @@ class Alamat:
 
     def __post_init__(self) -> None:
         if not self.desa.strip():
-            raise ValueError("nama desa tidak boleh kosong")
+            raise DataTidakValid("nama desa tidak boleh kosong")
         if not self.kecamatan.strip():
-            raise ValueError("nama kecamatan tidak boleh kosong")
+            raise DataTidakValid("nama kecamatan tidak boleh kosong")
 
     def lengkap(self) -> str:
         """Mengembalikan alamat lengkap dalam satu baris."""

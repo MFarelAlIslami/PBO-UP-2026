@@ -1,5 +1,6 @@
 """Model pegawai lapangan."""
 
+from src.model.galat import DataTidakValid
 from src.model.pegawai import Pegawai
 
 
@@ -16,7 +17,7 @@ class PegawaiLapangan(Pegawai):
         super().__init__(nip, nama, gaji_pokok)
 
         if transport_harian < 0:
-            raise ValueError("transport harian tidak boleh negatif")
+            raise DataTidakValid("transport harian tidak boleh negatif")
 
         self._transport_harian = transport_harian
 

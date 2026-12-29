@@ -2,11 +2,12 @@
 
 import pytest
 from src.model.galat import (
-    AturanUsahaDilanggar,
+    AturanKiosDilanggar,
     BarisProdukRusak,
-    DataTidakValid,
     HargaJualTidakValid,
     HargaModalTidakValid,
+    KiosDataTidakValid,
+    KiosError,
     KodeProdukTidakValid,
     NamaProdukTidakValid,
     SipalaError,
@@ -99,14 +100,17 @@ def test_baris_teks_harga_bukan_angka_ditolak() -> None:
         Kios.dari_baris_teks("PR-01;Beras;modal;18000;50")
 
 
-def test_cabang_data_tidak_valid_mewarisi_value_error() -> None:
-    assert issubclass(DataTidakValid, ValueError)
+def test_hierarki_data_kios_berdiri_sendiri() -> None:
+    assert issubclass(KiosDataTidakValid, KiosError)
+    assert issubclass(KodeProdukTidakValid, KiosDataTidakValid)
     assert issubclass(KodeProdukTidakValid, ValueError)
+    assert not issubclass(KiosError, SipalaError)
 
 
-def test_cabang_aturan_usaha_bukan_value_error() -> None:
-    assert issubclass(AturanUsahaDilanggar, SipalaError)
-    assert not issubclass(AturanUsahaDilanggar, ValueError)
+def test_hierarki_aturan_kios_bukan_value_error() -> None:
+    assert issubclass(AturanKiosDilanggar, KiosError)
+    assert issubclass(StokTidakCukup, AturanKiosDilanggar)
+    assert not issubclass(AturanKiosDilanggar, ValueError)
     assert not issubclass(StokTidakCukup, ValueError)
 
 

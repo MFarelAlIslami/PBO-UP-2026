@@ -3,14 +3,14 @@
 from typing import NoReturn
 
 from src.model.galat import (
-    AturanUsahaDilanggar,
+    AturanKiosDilanggar,
     BarisProdukRusak,
-    DataTidakValid,
     HargaJualTidakValid,
     HargaModalTidakValid,
+    KiosDataTidakValid,
+    KiosError,
     KodeProdukTidakValid,
     NamaProdukTidakValid,
-    SipalaError,
     StokTidakCukup,
     StokTidakValid,
     TransaksiKiosTerkunci,
@@ -23,7 +23,7 @@ def _lempar_galat(galat: Exception) -> NoReturn:
 
 
 def pesan_untuk_pemilik(galat: Exception) -> str:  # noqa: PLR0911, PLR0912
-    """Mengubah eksepsi menjadi pesan yang mudah dipahami."""
+    """Mengubah eksepsi Kios menjadi pesan yang mudah dipahami."""
     try:
         _lempar_galat(galat)
     except KodeProdukTidakValid:
@@ -42,11 +42,11 @@ def pesan_untuk_pemilik(galat: Exception) -> str:  # noqa: PLR0911, PLR0912
         return "Stok tidak mencukupi untuk melakukan penjualan."
     except TransaksiKiosTerkunci:
         return "Transaksi kios sedang berlangsung dan tidak dapat dibuka lagi."
-    except DataTidakValid:
+    except KiosDataTidakValid:
         return "Data produk tidak valid. Silakan periksa kembali."
-    except AturanUsahaDilanggar:
+    except AturanKiosDilanggar:
         return "Operasi tidak diizinkan oleh aturan usaha kios."
-    except SipalaError:
+    except KiosError:
         return "Terjadi kesalahan dalam pengelolaan kios."
     except Exception:
         return "Terjadi kesalahan yang tidak dikenali."

@@ -3,6 +3,7 @@
 from typing import Final
 
 from src.model.alat_tani import AlatTani
+from src.model.galat import BarisPendataanRusak, DataTidakValid
 
 
 class Perontok(AlatTani):
@@ -21,7 +22,7 @@ class Perontok(AlatTani):
         super().__init__(kode, nama, tarif_harian)
 
         if kapasitas_per_jam <= 0:
-            raise ValueError("kapasitas harus lebih dari nol")
+            raise DataTidakValid("kapasitas harus lebih dari nol")
 
         self._kapasitas_per_jam = kapasitas_per_jam
 
@@ -31,12 +32,12 @@ class Perontok(AlatTani):
         bagian = [kolom.strip() for kolom in baris.split(";")]
 
         if len(bagian) != cls.JUMLAH_KOLOM_CSV_TURUNAN:
-            raise ValueError("baris perontok harus terdiri dari empat kolom")
+            raise BarisPendataanRusak("baris perontok harus terdiri dari empat kolom")
 
         kode, nama, tarif, kapasitas = bagian
 
         if not tarif.isdigit() or not kapasitas.isdigit():
-            raise ValueError("tarif dan kapasitas harus berupa angka")
+            raise BarisPendataanRusak("tarif dan kapasitas harus berupa angka")
 
         return cls(kode, nama, int(tarif), int(kapasitas))
 
