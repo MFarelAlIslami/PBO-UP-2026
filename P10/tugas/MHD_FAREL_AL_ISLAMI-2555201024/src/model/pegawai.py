@@ -2,6 +2,8 @@
 
 from types import NotImplementedType
 
+from src.model.galat import DataTidakValid
+
 
 class Pegawai:
     """Pegawai umum dengan identitas dan gaji pokok."""
@@ -13,11 +15,11 @@ class Pegawai:
         gaji_pokok: int,
     ) -> None:
         if not nip.strip():
-            raise ValueError("NIP tidak boleh kosong")
+            raise DataTidakValid("NIP tidak boleh kosong")
         if not nama.strip():
-            raise ValueError("nama tidak boleh kosong")
+            raise DataTidakValid("nama tidak boleh kosong")
         if gaji_pokok <= 0:
-            raise ValueError("gaji pokok harus lebih dari nol")
+            raise DataTidakValid("gaji pokok harus lebih dari nol")
 
         self._nip = nip
         self._nama = nama
@@ -26,7 +28,7 @@ class Pegawai:
     def hitung_penghasilan(self, jumlah_hari: int) -> int:
         """Menghitung gaji pokok berdasarkan jumlah hari kerja."""
         if jumlah_hari <= 0:
-            raise ValueError("jumlah hari harus lebih dari nol")
+            raise DataTidakValid("jumlah hari harus lebih dari nol")
         return self._gaji_pokok * jumlah_hari
 
     def __str__(self) -> str:

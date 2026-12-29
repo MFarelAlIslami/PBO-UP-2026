@@ -1,5 +1,6 @@
 """Mengelola perhitungan harga sewa berbagai objek."""
 
+from src.model.galat import DataTidakValid
 from src.model.sewaan import Sewaan
 
 
@@ -8,7 +9,7 @@ class DaftarHarga:
 
     def __init__(self, daftar_alat: list[Sewaan]) -> None:
         if not daftar_alat:
-            raise ValueError("daftar alat tidak boleh kosong")
+            raise DataTidakValid("daftar alat tidak boleh kosong")
 
         self._daftar_alat = list(daftar_alat)
 

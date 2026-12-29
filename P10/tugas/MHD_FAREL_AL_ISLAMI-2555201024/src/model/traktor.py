@@ -3,6 +3,7 @@
 from typing import Final
 
 from src.model.alat_tani import AlatTani
+from src.model.galat import BarisPendataanRusak, DataTidakValid
 
 
 class Traktor(AlatTani):
@@ -21,7 +22,7 @@ class Traktor(AlatTani):
         super().__init__(kode, nama, tarif_harian)
 
         if tenaga_kuda <= 0:
-            raise ValueError(
+            raise DataTidakValid(
                 f"tenaga kuda harus lebih dari nol, diterima {tenaga_kuda}"
             )
 
@@ -33,12 +34,12 @@ class Traktor(AlatTani):
         bagian = [kolom.strip() for kolom in baris.split(";")]
 
         if len(bagian) != cls.JUMLAH_KOLOM_CSV_TURUNAN:
-            raise ValueError("baris traktor harus terdiri dari empat kolom")
+            raise BarisPendataanRusak("baris traktor harus terdiri dari empat kolom")
 
         kode, nama, tarif, tenaga_kuda = bagian
 
         if not tarif.isdigit() or not tenaga_kuda.isdigit():
-            raise ValueError("tarif dan tenaga kuda harus berupa angka")
+            raise BarisPendataanRusak("tarif dan tenaga kuda harus berupa angka")
 
         return cls(kode, nama, int(tarif), int(tenaga_kuda))
 

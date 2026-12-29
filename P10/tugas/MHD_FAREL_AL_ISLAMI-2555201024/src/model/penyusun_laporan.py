@@ -1,5 +1,6 @@
 """Penyusun laporan penghasilan pegawai secara polimorfik."""
 
+from src.model.galat import DataTidakValid
 from src.model.pegawai import Pegawai
 
 
@@ -8,7 +9,7 @@ class PenyusunLaporan:
 
     def __init__(self, daftar_pegawai: list[Pegawai]) -> None:
         if not daftar_pegawai:
-            raise ValueError("daftar pegawai tidak boleh kosong")
+            raise DataTidakValid("daftar pegawai tidak boleh kosong")
 
         self._daftar_pegawai = list(daftar_pegawai)
 

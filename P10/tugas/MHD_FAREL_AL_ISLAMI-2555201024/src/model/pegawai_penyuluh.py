@@ -1,5 +1,6 @@
 """Model pegawai penyuluh."""
 
+from src.model.galat import DataTidakValid
 from src.model.pegawai import Pegawai
 
 
@@ -17,9 +18,9 @@ class PegawaiPenyuluh(Pegawai):
         super().__init__(nip, nama, gaji_pokok)
 
         if jumlah_kelompok_binaan <= 0:
-            raise ValueError("jumlah kelompok binaan harus lebih dari nol")
+            raise DataTidakValid("jumlah kelompok binaan harus lebih dari nol")
         if insentif_per_kelompok < 0:
-            raise ValueError("insentif tidak boleh negatif")
+            raise DataTidakValid("insentif tidak boleh negatif")
 
         self._jumlah_kelompok_binaan = jumlah_kelompok_binaan
         self._insentif_per_kelompok = insentif_per_kelompok

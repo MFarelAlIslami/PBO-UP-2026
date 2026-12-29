@@ -1,5 +1,8 @@
 """Model gerobak dorong yang memenuhi kontrak Sewaan."""
 
+from src.model.galat import DataTidakValid, HariTidakValid, TarifTidakValid
+
+
 class GerobakDorong:
     """Gerobak dorong sederhana yang dapat disewakan."""
 
@@ -10,11 +13,11 @@ class GerobakDorong:
         tarif_harian: int,
     ) -> None:
         if not kode.strip():
-            raise ValueError("kode tidak boleh kosong")
+            raise DataTidakValid("kode tidak boleh kosong")
         if not nama.strip():
-            raise ValueError("nama tidak boleh kosong")
+            raise DataTidakValid("nama tidak boleh kosong")
         if tarif_harian <= 0:
-            raise ValueError("tarif harian harus lebih dari nol")
+            raise TarifTidakValid("tarif harian harus lebih dari nol")
 
         self._kode = kode
         self._nama = nama
@@ -33,7 +36,7 @@ class GerobakDorong:
     def biaya_sewa(self, jumlah_hari: int) -> int:
         """Menghitung biaya sewa berdasarkan jumlah hari."""
         if jumlah_hari <= 0:
-            raise ValueError("jumlah hari harus lebih dari nol")
+            raise HariTidakValid("jumlah hari harus lebih dari nol")
 
         return self._tarif_harian * jumlah_hari
 

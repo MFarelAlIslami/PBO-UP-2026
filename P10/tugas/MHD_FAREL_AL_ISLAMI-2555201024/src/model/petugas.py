@@ -1,7 +1,8 @@
-
 """Model domain: pengurus UPJA yang melayani penyewaan."""
 
 from dataclasses import dataclass
+
+from src.model.galat import DataTidakValid
 
 
 @dataclass(frozen=True)
@@ -13,7 +14,7 @@ class PeriodeTugas:
 
     def __post_init__(self) -> None:
         if self.mulai > self.selesai:
-            raise ValueError(
+            raise DataTidakValid(
                 "tahun mulai tidak boleh lebih besar dari tahun selesai"
             )
 
@@ -30,7 +31,7 @@ class Petugas:
         status_aktif: bool = True,
     ) -> None:
         if not id_petugas.strip():
-            raise ValueError("ID petugas tidak boleh kosong")
+            raise DataTidakValid("ID petugas tidak boleh kosong")
 
         self._id_petugas = id_petugas
         self._nama = nama
@@ -56,7 +57,7 @@ class Petugas:
     @jabatan.setter
     def jabatan(self, nilai: str) -> None:
         if not nilai.strip():
-            raise ValueError("jabatan tidak boleh kosong")
+            raise DataTidakValid("jabatan tidak boleh kosong")
         self._jabatan = nilai
 
     @property
@@ -86,7 +87,7 @@ class Petugas:
     def tugas_pelayanan(self, jumlah_transaksi: int) -> str:
         """Menghitung beban layanan transaksi yang ditangani petugas."""
         if jumlah_transaksi < 0:
-            raise ValueError("jumlah transaksi tidak boleh negatif")
+            raise DataTidakValid("jumlah transaksi tidak boleh negatif")
         return (
             f"Petugas {self._nama} telah melayani "
             f"{jumlah_transaksi} transaksi penyewaan."

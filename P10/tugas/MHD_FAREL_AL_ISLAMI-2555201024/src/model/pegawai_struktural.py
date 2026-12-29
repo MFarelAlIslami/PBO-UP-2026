@@ -1,5 +1,6 @@
 """Model pegawai struktural."""
 
+from src.model.galat import DataTidakValid
 from src.model.pegawai import Pegawai
 
 
@@ -16,7 +17,7 @@ class PegawaiStruktural(Pegawai):
         super().__init__(nip, nama, gaji_pokok)
 
         if maksimum_hari_dibayar <= 0:
-            raise ValueError("maksimum hari dibayar harus lebih dari nol")
+            raise DataTidakValid("maksimum hari dibayar harus lebih dari nol")
 
         self._maksimum_hari_dibayar = maksimum_hari_dibayar
 
